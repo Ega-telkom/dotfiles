@@ -8,7 +8,7 @@ pick() {
 }
 
 devs=$(nmcli -t -f DEVICE,TYPE,STATE dev \
-  | awk -F: '$2=="ethernet"||$2=="wifi"{print $1"  "$2"  "$3}')
+  | awk -F: '$2=="ethernet"||$2=="wifi"{printf "%-16s %-12s %s%s\n", $1, $2, $3, ($2=="wifi" ? "..." : "")}')
 sel=$(pick "$devs") || exit
 set -- $sel
 dev=$1 type=$2
@@ -26,7 +26,8 @@ nmcli dev wifi rescan ifname "$dev" 2>/dev/null
 list=$(nmcli -t -e no -f IN-USE,SIGNAL,SECURITY,SSID dev wifi list ifname "$dev" \
   | grep -v ':$' | sort -t: -k2,2 -nr)
 rows=$(printf '%s\n' "$list" | while IFS=: read -r use sig sec ssid; do
-    printf '%s %3s%%  %-8s %s\n' "${use:- }" "$sig" "${sec:---}" "$ssid"
+    [ "${#ssid}" -gt 28 ] && ssid="$(printf '%s' "$ssid" | cut -c1-25)..."
+    printf '%s %3s%%  %-15s %s\n' "${use:- }" "$sig" "${sec:---}" "$ssid"
 done)
 
 i=$(pick "$rows" --index) || exit
