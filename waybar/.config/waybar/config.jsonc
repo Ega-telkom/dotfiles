@@ -3,8 +3,21 @@
     "position": "top",
     "height": 22,
     "spacing": 0,
-    "modules-left": ["niri/workspaces", "niri/window"],
-    "modules-right": ["tray", "custom/privacy-screencast", "custom/privacy-camera", "custom/privacy-mic", "pulseaudio", "pulseaudio#mic", "network", "clock"],
+    "modules-left": [
+        "niri/workspaces",
+        "niri/window"
+    ],
+    "modules-right": [
+        "tray",
+        "custom/privacy-screencast",
+        "custom/privacy-camera",
+        "custom/privacy-mic",
+        "pulseaudio",
+        "pulseaudio#mic",
+        "network",
+        "battery",
+        "clock"
+    ],
 
     "niri/workspaces": {
         "format": "[WORKSPACE {index}/{total}]",
@@ -55,6 +68,12 @@
         "format-disconnected": "[NET:OFF]",
         "tooltip": false,
         "on-click": "~/.config/waybar/net-menu.sh"
+    },
+    "battery": {
+        "interval": 60,
+        "format": "[BAT:-{capacity}%]",
+        "format-charging": "[BAT:+{capacity}%]",
+        "format-full": "[BAT:{capacity}%]"
     },
     "clock": {
         "format": "[{:%I:%M %p}]",
