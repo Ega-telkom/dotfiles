@@ -64,13 +64,12 @@
     },
     "network": {
         "format-ethernet": "[NET:ETH]",
-        "format-wifi": "[NET:{essid}]",
+	"format-wifi": "[NET:WIFI({signalStrength}%)]",
         "format-disconnected": "[NET:OFF]",
         "tooltip": false,
         "on-click": "~/.config/waybar/net-menu.sh"
     },
     "battery": {
-        "interval": 60,
         "format": "[BAT:-{capacity}%]",
         "format-charging": "[BAT:+{capacity}%]",
         "format-full": "[BAT:{capacity}%]"
