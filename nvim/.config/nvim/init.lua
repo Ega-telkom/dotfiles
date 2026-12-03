@@ -1,7 +1,8 @@
+require("plugins")
 require("options")
 require("keymaps")
-require("plugins")
 require("configs")
+require("colors")
 require("autocmds")
 
 -- Plugins

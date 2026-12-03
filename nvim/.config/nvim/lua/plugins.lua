@@ -39,6 +39,7 @@ vim.pack.add({
 -- mini.nvim modules
 local mini = {
   "mini.fuzzy",
+  "mini.notify",
   "mini.completion",
   "mini.comment",
   "mini.pairs",

@@ -100,6 +100,10 @@
       "rev": "2c0c7980512f72fdc221f1812b9f8b4d7ab07127",
       "src": "https://github.com/nvim-mini/mini.keymap"
     },
+    "mini.notify": {
+      "rev": "95531373d13c8b6d3a8e16ac7ce87d0a07e2f03f",
+      "src": "https://github.com/nvim-mini/mini.notify"
+    },
     "mini.pairs": {
       "rev": "b1c5a726921b7a8c9321e9a7a208aa0571de5810",
       "src": "https://github.com/nvim-mini/mini.pairs"
