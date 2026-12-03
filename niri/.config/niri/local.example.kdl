@@ -28,3 +28,8 @@ output "HDMI-A-1" {
     // automatically.
     position x=1280 y=0
 }
+
+cursor {
+    xcursor-theme "Breeze"
+    xcursor-size 24
+}

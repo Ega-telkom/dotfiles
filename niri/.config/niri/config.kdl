@@ -80,13 +80,6 @@ environment {
 }
 
 
-cursor {
-    xcursor-theme "Breeze"
-    xcursor-size 24
-
-    hide-when-typing
-}
-
 // gestures {
 //     hot-corners {
 //         off
