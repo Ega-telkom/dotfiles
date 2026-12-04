@@ -313,8 +313,12 @@ window-rule {
 }
 
 window-rule {
+    match is-active=false
+    opacity 0.50
+}
+
+window-rule {
     open-maximized false
-    open-fullscreen false
 }
 
 // Open the Firefox picture-in-picture player as floating by default.
