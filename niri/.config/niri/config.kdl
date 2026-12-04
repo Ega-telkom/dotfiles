@@ -191,8 +191,8 @@ layout {
         // If you enable the border, you probably want to disable the focus ring.
         off
 
-        width 1
-        active-color "#ffc87f"
+        width 2
+        active-color "#ffffff"
         inactive-color "#505050"
 
         // Color of the border around windows that request your attention.
@@ -314,11 +314,12 @@ window-rule {
 
 window-rule {
     match is-active=false
-    opacity 0.50
+    opacity 0.70
 }
 
 window-rule {
     open-maximized false
+    clip-to-geometry true
 }
 
 // Open the Firefox picture-in-picture player as floating by default.
