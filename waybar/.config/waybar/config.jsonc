@@ -18,7 +18,7 @@
         "pulseaudio",
         "pulseaudio#mic",
         "network",
-        "idle_inhibitor",
+        "custom/caffeine",
         "battery",
         "clock"
     ],
@@ -73,13 +73,10 @@
         "tooltip": false,
         "on-click": "~/.config/waybar/net-menu.sh"
     },
-    "idle_inhibitor": {
-        "format": "{icon}",
-        "format-icons": {
-            "activated": "[CAF:ON]",
-            "deactivated": "[CAF:OFF]"
-        },
+    "custom/caffeine": {
+        "exec": "~/.config/waybar/caffeine.sh",
         "signal": 8,
+        "on-click": "~/.config/waybar/caffeine.sh toggle",
         "tooltip": false
     },
     "battery": {

@@ -378,9 +378,11 @@ binds {
     // Suggested binds for running programs: terminal, app launcher, screen locker.
     Mod+Return hotkey-overlay-title="Open a Terminal: alacritty" { spawn "foot"; }
     Mod+D hotkey-overlay-title="Run an Application: fuzzel" { spawn "fuzzel"; }
-    Mod+Alt+L hotkey-overlay-title="Lock the Screen: swaylock" { spawn "swaylock"; }
+    // Mod+Alt+L hotkey-overlay-title="Lock the Screen: swaylock" { spawn "swaylock"; }
     Mod+Alt+S hotkey-overlay-title="Suspend system: loginctl suspend" { spawn "loginctl" "suspend"; }
-    Mod+Alt+C hotkey-overlay-title="Inhibit suspend" { spawn-sh "pkill -SIGRTMIN+8 waybar"; }
+    // Mod+Alt+C hotkey-overlay-title="Inhibit suspend" { spawn-sh "pkill -SIGRTMIN+8 waybar"; }
+    Mod+Alt+L { spawn-sh "~/.config/niri/lock.sh"; }
+    Mod+Alt+C { spawn-sh "~/.config/waybar/caffeine.sh toggle"; }
 
     // "System/desktop" menu
     Mod+Alt+V { spawn-sh "$HOME/.config/waybar/audio-menu.sh sink"; }
