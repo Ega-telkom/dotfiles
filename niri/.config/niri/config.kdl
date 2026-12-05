@@ -309,6 +309,7 @@ window-rule {
 
 window-rule {
     match is-active=false is-floating=false is-urgent=false is-window-cast-target=false
+    exclude app-id=r#"wl-mirror"#
     opacity 0.70
 }
 
@@ -379,6 +380,7 @@ binds {
     Mod+D hotkey-overlay-title="Run an Application: fuzzel" { spawn "fuzzel"; }
     Mod+Alt+L hotkey-overlay-title="Lock the Screen: swaylock" { spawn "swaylock"; }
     Mod+Alt+S hotkey-overlay-title="Suspend system: loginctl suspend" { spawn "loginctl" "suspend"; }
+    Mod+Alt+C hotkey-overlay-title="Inhibit suspend" { spawn-sh "pkill -SIGRTMIN+8 waybar"; }
 
     // "System/desktop" menu
     Mod+Alt+V { spawn-sh "$HOME/.config/waybar/audio-menu.sh sink"; }

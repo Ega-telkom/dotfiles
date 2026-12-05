@@ -40,7 +40,7 @@ transform_cli() {
 }
 
 pos_set() {
-    niri msg output "$1" position set "$2" "$3"
+    err=$(niri msg output "$1" position set -- "$2" "$3" 2>&1) || pick "$err" >/dev/null
 }
 
 stop_mirror() {
@@ -172,10 +172,10 @@ Below $o"
     ow=$(printf '%s' "$line" | cut -f4)
     oh=$(printf '%s' "$line" | cut -f5)
     case $sel in
-        Right*) x=$((ox + ow)); y=$oy ;;
-        Left*)  x=$((ox - w));  y=$oy ;;
-        Above*) x=$ox;          y=$((oy - h)) ;;
-        Below*) x=$ox;          y=$((oy + oh)) ;;
+        Right*) x=$((ox + ow));              y=$((oy + (oh - h) / 2)) ;;
+        Left*)  x=$((ox - w));               y=$((oy + (oh - h) / 2)) ;;
+        Above*) x=$((ox + (ow - w) / 2));    y=$((oy - h)) ;;
+        Below*) x=$((ox + (ow - w) / 2));    y=$((oy + oh)) ;;
     esac
     pos_set "$name" "$x" "$y"
 }
