@@ -150,7 +150,7 @@ layout {
     // You can change how the focus ring looks.
     focus-ring {
         // Uncomment this line to disable the focus ring.
-        // off
+        off
 
         // How many logical pixels the ring extends out from the windows.
         width 1
@@ -189,14 +189,14 @@ layout {
     border {
         // The settings are the same as for the focus ring.
         // If you enable the border, you probably want to disable the focus ring.
-        off
+        // off
 
-        width 2
+        width 1
         active-color "#ffffff"
         inactive-color "#505050"
 
         // Color of the border around windows that request your attention.
-        urgent-color "#9b0000"
+        urgent-color "#00e1ff"
 
         // Gradients can use a few different interpolation color spaces.
         // For example, this is a pastel rainbow gradient via in="oklch longer hue".
@@ -265,7 +265,7 @@ layout {
 spawn-at-startup "waybar"
 
 // To run a shell command (with variables, pipes, etc.), use spawn-sh-at-startup:
-spawn-sh-at-startup "/home/greneboy/.config/niri/idle.sh"
+spawn-sh-at-startup "$HOME/.config/niri/idle.sh"
 
 hotkey-overlay {
     // Uncomment this line to disable the "Important Hotkeys" pop-up at startup.
@@ -301,6 +301,25 @@ animations {
 // Window rules let you adjust behavior for individual windows.
 // Find more information on the wiki:
 // https://niri-wm.github.io/niri/Configuration:-Window-Rules
+window-rule {
+    open-maximized false
+    clip-to-geometry true
+    draw-border-with-background false
+}
+
+window-rule {
+    match is-active=false is-floating=false is-urgent=false is-window-cast-target=false
+    opacity 0.70
+}
+
+window-rule {
+    match is-window-cast-target=true
+
+    border {
+        active-color "#fca9c0"
+        inactive-color "#b50e3e"
+    }
+}
 
 // Work around WezTerm's initial configure bug
 // by setting an empty default-column-width.
@@ -310,16 +329,6 @@ window-rule {
     // You can get away with just app-id="wezterm" if you want.
     match app-id=r#"^org\.wezfurlong\.wezterm$"#
     default-column-width {}
-}
-
-window-rule {
-    match is-active=false
-    opacity 0.70
-}
-
-window-rule {
-    open-maximized false
-    clip-to-geometry true
 }
 
 // Open the Firefox picture-in-picture player as floating by default.
@@ -604,6 +613,9 @@ binds {
     // Move the focused window between the floating and the tiling layout.
     Mod+Y       { toggle-window-floating; }
     Mod+Shift+Y { switch-focus-between-floating-and-tiling; }
+
+    // Screen Output Menu
+    Mod+P { spawn-sh "$HOME/.config/niri/display-menu.sh"; }
 
     // Toggle tabbed column display mode.
     // Windows in this column will appear as vertical tabs,
